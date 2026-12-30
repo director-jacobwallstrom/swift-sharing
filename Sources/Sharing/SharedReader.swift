@@ -19,7 +19,8 @@ public struct SharedReader<Value> {
     @State private var generation = 0
   #endif
 
-  var reference: any Reference<Value> {
+  @_spi(References)
+  public var reference: any Reference<Value> {
     @storageRestrictions(initializes: box)
     init(initialValue) { box = Box(initialValue) }
     get { box.reference }
